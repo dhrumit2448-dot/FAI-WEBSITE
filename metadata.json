@@ -1,0 +1,6 @@
+{
+  "name": "FinLedger — AI Smart Expense Manager",
+  "description": "Personal finance and daily spending workspace with natural-language expense entry, receipt photo and PDF scanning, category budgets, and AI anomaly alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
