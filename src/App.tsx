@@ -11,6 +11,7 @@ import {
   Settings,
   X,
 } from 'lucide-react';
+import avatarUserImg from './assets/images/avatar_personal_user_1796315004912.jpg';
 import { BudgetsView } from './components/BudgetsView';
 import { ExpenseModal } from './components/ExpenseModal';
 import { InsightsView } from './components/InsightsView';
@@ -327,7 +328,7 @@ export default function App() {
         <div className="p-4 border-t border-[#E6E4DD]">
           <div className="flex items-center gap-3 px-2 py-1">
             <img
-              src="/src/assets/images/avatar_personal_user_1796315004912.jpg"
+              src={avatarUserImg}
               alt={preferences.userName}
               referrerPolicy="no-referrer"
               className="w-9 h-9 rounded-full object-cover border border-[#E6E4DD] shrink-0"
@@ -390,7 +391,7 @@ export default function App() {
 
             <div className="pt-4 border-t border-[#E6E4DD] flex items-center gap-3 px-2">
               <img
-                src="/src/assets/images/avatar_personal_user_1796315004912.jpg"
+                src={avatarUserImg}
                 alt={preferences.userName}
                 referrerPolicy="no-referrer"
                 className="w-9 h-9 rounded-full object-cover border border-[#E6E4DD] shrink-0"

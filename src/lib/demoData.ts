@@ -1,3 +1,5 @@
+import sampleCafeReceipt from '../assets/images/sample_receipt_cafe_1796315004809.jpg';
+import sampleGroceryReceipt from '../assets/images/sample_receipt_grocery_1796315005682.jpg';
 import type {
   CategoryBudget,
   Expense,
@@ -56,14 +58,14 @@ export const SAMPLE_RECEIPT_PRESETS = [
     id: 'sample-cafe',
     title: 'Tartine Bakery & Cafe',
     subtitle: 'Coffee & pastry receipt · JPG',
-    imageUrl: '/src/assets/images/sample_receipt_cafe_1796315004809.jpg',
+    imageUrl: sampleCafeReceipt,
     mimeType: 'image/jpeg',
   },
   {
     id: 'sample-grocery',
     title: 'Greenleaf Market',
     subtitle: 'Itemized grocery run · JPG',
-    imageUrl: '/src/assets/images/sample_receipt_grocery_1796315005682.jpg',
+    imageUrl: sampleGroceryReceipt,
     mimeType: 'image/jpeg',
   },
 ];

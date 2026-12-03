@@ -19,6 +19,19 @@ function normalizePaymentMethod(value: string): PaymentMethod {
   return 'Card';
 }
 
+async function parseApiResponse(res: Response, fallbackMessage: string) {
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (res.status === 404 || res.status === 405) {
+      throw new Error(
+        'AI backend routes require running the Express server (GitHub Pages hosts static files only).',
+      );
+    }
+    throw new Error(data.error || `${fallbackMessage} (${res.status}).`);
+  }
+  return data;
+}
+
 export async function parseNaturalLanguageExpense(params: {
   text: string;
   today: string;
@@ -31,10 +44,7 @@ export async function parseNaturalLanguageExpense(params: {
     body: JSON.stringify(params),
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || `Failed to parse expense (${res.status}).`);
-  }
+  const data = await parseApiResponse(res, 'Failed to parse expense');
 
   const rawList = Array.isArray(data.expenses) ? data.expenses : [];
   return rawList.map((item: Record<string, unknown>, idx: number) => ({
@@ -62,10 +72,7 @@ export async function scanReceiptDocument(params: {
     body: JSON.stringify(params),
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || `Receipt scanning failed (${res.status}).`);
-  }
+  const data = await parseApiResponse(res, 'Receipt scanning failed');
 
   return {
     merchant: String(data.merchant || 'Unknown Merchant'),
@@ -117,10 +124,7 @@ export async function generateSpendingInsights(params: {
     body: JSON.stringify(params),
   });
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || `Failed to generate spending insights (${res.status}).`);
-  }
+  const data = await parseApiResponse(res, 'Failed to generate spending insights');
 
   const nowIso = new Date().toISOString();
   const validTypes = new Set<InsightType>(['anomaly', 'recurring', 'pace', 'tip']);

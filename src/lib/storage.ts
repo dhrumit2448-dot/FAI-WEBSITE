@@ -66,28 +66,44 @@ export function loadInitialStore(): StoreSnapshot {
   }
 }
 
+function safeSetItem(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage write errors in restricted browsing contexts
+  }
+}
+
+function safeRemoveItem(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Ignore storage removal errors in restricted browsing contexts
+  }
+}
+
 export function saveExpenses(expenses: Expense[]): void {
-  localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
+  safeSetItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
 }
 
 export function saveBudgets(budgets: CategoryBudget[]): void {
-  localStorage.setItem(STORAGE_KEYS.budgets, JSON.stringify(budgets));
+  safeSetItem(STORAGE_KEYS.budgets, JSON.stringify(budgets));
 }
 
 export function saveCategories(categories: string[]): void {
-  localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(categories));
+  safeSetItem(STORAGE_KEYS.categories, JSON.stringify(categories));
 }
 
 export function savePreferences(preferences: WorkspacePreferences): void {
-  localStorage.setItem(STORAGE_KEYS.preferences, JSON.stringify(preferences));
+  safeSetItem(STORAGE_KEYS.preferences, JSON.stringify(preferences));
 }
 
 export function saveInsights(insights: InsightsReport | null): void {
   if (!insights) {
-    localStorage.removeItem(STORAGE_KEYS.insights);
+    safeRemoveItem(STORAGE_KEYS.insights);
     return;
   }
-  localStorage.setItem(STORAGE_KEYS.insights, JSON.stringify(insights));
+  safeSetItem(STORAGE_KEYS.insights, JSON.stringify(insights));
 }
 
 export function resetToDemoData(): StoreSnapshot {
@@ -97,7 +113,7 @@ export function resetToDemoData(): StoreSnapshot {
   const preferences = { ...DEFAULT_PREFERENCES };
   const insights = buildDemoInsights(getCurrentMonthKey());
 
-  localStorage.setItem(STORAGE_KEYS.version, CURRENT_SCHEMA_VERSION);
+  safeSetItem(STORAGE_KEYS.version, CURRENT_SCHEMA_VERSION);
   saveExpenses(expenses);
   saveBudgets(budgets);
   saveCategories(categories);
@@ -114,7 +130,7 @@ export function clearAllLedgerData(): StoreSnapshot {
   const preferences = { ...DEFAULT_PREFERENCES };
   const insights: InsightsReport | null = null;
 
-  localStorage.setItem(STORAGE_KEYS.version, CURRENT_SCHEMA_VERSION);
+  safeSetItem(STORAGE_KEYS.version, CURRENT_SCHEMA_VERSION);
   saveExpenses(expenses);
   saveBudgets(budgets);
   saveCategories(categories);
